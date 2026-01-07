@@ -1,0 +1,45 @@
+# Source files (keep src for TypeScript users)
+# src/
+
+# Build outputs
+.next/
+dist/
+
+# Dependencies
+node_modules/
+
+# Config files
+.eslintcache
+*.log
+*.tsbuildinfo
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test
+coverage/
+.nyc_output/
+
+# Misc
+.env
+.env.local
+.env*.local
+
+# App specific
+app/
+components/
+hooks/
+lib/
+public/
+*.config.ts
+*.config.mjs
+next-env.d.ts
+
+

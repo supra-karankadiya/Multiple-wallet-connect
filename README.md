@@ -1,36 +1,176 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# supra-multi-wallet
 
-## Getting Started
+Multi-wallet connection library for Supra blockchain supporting Starkey and Ribbit wallets.
 
-First, run the development server:
+## Installation
 
 ```bash
-npm run dev
+npm install supra-multi-wallet
 # or
-yarn dev
+yarn add supra-multi-wallet
 # or
-pnpm dev
-# or
-bun dev
+pnpm add supra-multi-wallet
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Peer Dependencies
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+This package requires the following peer dependencies:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `react` (^18.0.0 || ^19.0.0)
+- `react-dom` (^18.0.0 || ^19.0.0)
 
-## Learn More
+## Usage
 
-To learn more about Next.js, take a look at the following resources:
+### Basic Wallet Connection
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```tsx
+import { ConnectWalletHandler } from 'supra-multi-wallet';
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+function App() {
+  return (
+    <ConnectWalletHandler>
+      {({ isConnected, handleConnect, handleDisconnect, accounts, balance }) => (
+        <div>
+          {isConnected ? (
+            <div>
+              <p>Connected: {accounts[0]}</p>
+              <p>Balance: {balance}</p>
+              <button onClick={handleDisconnect}>Disconnect</button>
+            </div>
+          ) : (
+            <button onClick={handleConnect}>Connect Wallet</button>
+          )}
+        </div>
+      )}
+    </ConnectWalletHandler>
+  );
+}
+```
 
-## Deploy on Vercel
+### Using the Hook Directly
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```tsx
+import { useSupraMultiWallet } from 'supra-multi-wallet';
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+function MyComponent() {
+  const {
+    accounts,
+    balance,
+    connectWallet,
+    disconnectWallet,
+    sendRawTransaction,
+    signMessage,
+    loading,
+  } = useSupraMultiWallet();
+
+  const handleConnect = async () => {
+    await connectWallet('starkey'); // or 'ribbit'
+  };
+
+  return (
+    <div>
+      {/* Your component */}
+    </div>
+  );
+}
+```
+
+### Conversion Utils
+
+```tsx
+import { useConversionUtils } from 'supra-multi-wallet';
+
+function MyComponent() {
+  const {
+    serializeUint64,
+    serializeUint128,
+    serializeTransactionArgs,
+    addressToUint8Array,
+  } = useConversionUtils();
+
+  // Use conversion utilities
+}
+```
+
+## API Reference
+
+### Components
+
+#### `ConnectWalletHandler`
+
+Main component for wallet connection UI.
+
+**Props:**
+- `onConnect?: (account: string) => void` - Callback when wallet connects
+- `onDisconnect?: () => void` - Callback when wallet disconnects
+- `children: (props) => React.ReactNode` - Render prop with wallet state
+
+**Children Props:**
+- `isConnected: boolean` - Whether wallet is connected
+- `accounts: string[]` - Connected account addresses
+- `loading: boolean` - Loading state
+- `balance: string` - Wallet balance
+- `userProfile: UserProfile | null` - User profile data
+- `handleConnect: () => void` - Function to trigger connection modal
+- `handleDisconnect: () => void` - Function to disconnect wallet
+
+### Hooks
+
+#### `useSupraMultiWallet()`
+
+Main hook for wallet functionality.
+
+**Returns:**
+- `selectedWallet: WalletType` - Currently selected wallet type
+- `accounts: string[]` - Connected accounts
+- `balance: string` - Wallet balance
+- `connectWallet: (walletType?: WalletType) => Promise<boolean>` - Connect wallet
+- `disconnectWallet: () => Promise<void>` - Disconnect wallet
+- `sendRawTransaction: (...) => Promise<string>` - Send raw transaction
+- `signMessage: (...) => Promise<SignMessageResponse>` - Sign message
+- `getAvailableWallets: () => WalletInfo[]` - Get available wallets
+- `loading: boolean` - Loading state
+
+#### `useConversionUtils()`
+
+Utility hook for data conversion and serialization.
+
+**Returns:**
+- `serializeUint8`, `serializeUint16`, `serializeUint32`, `serializeUint64`, `serializeUint128`, `serializeU256`
+- `serializeBool`, `serializeVector`
+- `addressToUint8Array`, `stringToUint8Array`
+- `serializeTransactionArgs` - Serialize transaction arguments from ABI
+- `fetchModuleABI` - Fetch module ABI from RPC
+- `getFunctionParamTypes` - Get function parameter types
+
+### Types
+
+```typescript
+type WalletType = 'starkey' | 'ribbit';
+
+interface UserProfile {
+  address: string;
+  username: string | null;
+  profileImage: string | null;
+}
+
+interface ModuleABI {
+  address: string;
+  name: string;
+  exposed_functions: Array<{
+    name: string;
+    params: string[];
+    return?: string[];
+  }>;
+  // ... more fields
+}
+```
+
+## Supported Wallets
+
+- **Starkey Wallet** - Browser extension wallet
+- **Ribbit Wallet** - Mobile and browser wallet
+
+## License
+
+MIT
