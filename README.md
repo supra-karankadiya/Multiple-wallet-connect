@@ -1,15 +1,15 @@
-# supra-multi-wallet
+# AccessLayer
 
 Multi-wallet connection library for Supra blockchain supporting Starkey and Ribbit wallets.
 
 ## Installation
 
 ```bash
-npm install supra-multi-wallet
+npm install AccessLayer
 # or
-yarn add supra-multi-wallet
+yarn add AccessLayer
 # or
-pnpm add supra-multi-wallet
+pnpm add AccessLayer
 ```
 
 ## Peer Dependencies
@@ -24,7 +24,7 @@ This package requires the following peer dependencies:
 ### Basic Wallet Connection
 
 ```tsx
-import { ConnectWalletHandler } from 'supra-multi-wallet';
+import { ConnectWalletHandler } from 'AccessLayer';
 
 function App() {
   return (
@@ -50,7 +50,7 @@ function App() {
 ### Using the Hook Directly
 
 ```tsx
-import { useSupraMultiWallet } from 'supra-multi-wallet';
+import { useSupraMultiWallet } from 'AccessLayer';
 
 function MyComponent() {
   const {
@@ -78,7 +78,7 @@ function MyComponent() {
 ### Conversion Utils
 
 ```tsx
-import { useConversionUtils } from 'supra-multi-wallet';
+import { useConversionUtils } from 'AccessLayer';
 
 function MyComponent() {
   const {

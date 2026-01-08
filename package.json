@@ -1,5 +1,5 @@
 {
-  "name": "supra-multi-wallet",
+  "name": "AccessLayer",
   "version": "1.0.0",
   "description": "Multi-wallet connection library for Supra blockchain supporting Starkey and Ribbit wallets",
   "main": "./dist/index.js",
