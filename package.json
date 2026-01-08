@@ -1,6 +1,6 @@
 {
-  "name": "AccessLayer",
-  "version": "1.0.0",
+  "name": "wallet-packages",
+  "version": "1.0.2",
   "description": "Multi-wallet connection library for Supra blockchain supporting Starkey and Ribbit wallets",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -13,11 +13,10 @@
     }
   },
   "files": [
-    "dist",
-    "src"
+    "dist"
   ],
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --webpack",
     "build": "tsup",
     "build:package": "tsup",
     "start": "next start",
@@ -67,8 +66,15 @@
     "crypto"
   ],
   "license": "MIT",
+  "author": {
+    "name": "Karan Kadiya",
+    "url": "https://www.npmjs.com/~karankadiya"
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/karankadiya/walletconnect"
+    "url": "git+https://github.com/karankadiya/walletconnect.git"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

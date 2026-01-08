@@ -1,7 +1,9 @@
 import { defineConfig } from 'tsup';
 
 export default defineConfig({
-  entry: ['src/index.ts'],
+  entry: {
+    index: 'src/index.ts',
+  },
   format: ['cjs', 'esm'],
   dts: {
     compilerOptions: {
@@ -34,6 +36,12 @@ export default defineConfig({
   esbuildOptions(options) {
     options.banner = {
       js: '"use client";',
+    };
+    options.loader = {
+      ...options.loader,
+      '.png': 'dataurl',
+      '.jpg': 'dataurl',
+      '.jpeg': 'dataurl',
     };
   },
 });

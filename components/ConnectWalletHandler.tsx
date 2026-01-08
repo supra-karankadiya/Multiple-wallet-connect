@@ -16,6 +16,9 @@ import useSupraMultiWallet from '@/hooks/useSupraMultiWallet';
 import { STORAGE_KEYS, CACHE_TTL, TIMEOUTS, WALLET_DOWNLOAD_URLS, CONNECTION_MESSAGES } from '@/lib/constants';
 import { getStorageItem, setStorageItem } from '@/lib/storage';
 import { logger } from '@/lib/logger';
+// Use public folder images for dev app
+const starkeyIcon = '/walletIcons/Starkey.png';
+const ribbitIcon = '/walletIcons/Ribbit.jpg';
 
 // Re-export for backward compatibility
 export const PROFILE_CACHE_KEY = STORAGE_KEYS.USER_PROFILE_CACHE;
@@ -54,7 +57,7 @@ const WALLET_INFO = {
         name: 'Starkey Wallet',
         icon: (
             <img
-                src="/walletIcons/Starkey.png"
+                src={starkeyIcon}
                 alt="Starkey Wallet"
                 className="w-10 h-10 rounded-full"
             />
@@ -65,7 +68,7 @@ const WALLET_INFO = {
         name: 'Ribbit Wallet',
         icon: (
             <img
-                src="/walletIcons/Ribbit.jpg"
+                src={ribbitIcon}
                 alt="Ribbit Wallet"
                 className="w-10 h-10 rounded-full"
             />

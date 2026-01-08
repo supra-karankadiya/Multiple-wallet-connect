@@ -33,4 +33,6 @@ export {
 
 export { Toaster } from './components/ui/sonner';
 
-
+// Assets
+export { WALLET_ICONS, starkeyIcon, ribbitIcon } from './assets/walletIcons';
+export type { WalletIcons } from './components/ConnectWalletHandler';

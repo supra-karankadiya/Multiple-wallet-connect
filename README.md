@@ -1,15 +1,15 @@
-# AccessLayer
+# wallet-packages
 
 Multi-wallet connection library for Supra blockchain supporting Starkey and Ribbit wallets.
 
 ## Installation
 
 ```bash
-npm install AccessLayer
+npm install wallet-packages
 # or
-yarn add AccessLayer
+yarn add wallet-packages
 # or
-pnpm add AccessLayer
+pnpm add wallet-packages
 ```
 
 ## Peer Dependencies
@@ -19,12 +19,14 @@ This package requires the following peer dependencies:
 - `react` (^18.0.0 || ^19.0.0)
 - `react-dom` (^18.0.0 || ^19.0.0)
 
+**Note:** Wallet icons are automatically included as base64 data URLs in the bundle, so no additional configuration is needed for images.
+
 ## Usage
 
 ### Basic Wallet Connection
 
 ```tsx
-import { ConnectWalletHandler } from 'AccessLayer';
+import { ConnectWalletHandler } from 'wallet-packages';
 
 function App() {
   return (
@@ -50,7 +52,7 @@ function App() {
 ### Using the Hook Directly
 
 ```tsx
-import { useSupraMultiWallet } from 'AccessLayer';
+import { useSupraMultiWallet } from 'wallet-packages';
 
 function MyComponent() {
   const {
@@ -78,7 +80,7 @@ function MyComponent() {
 ### Conversion Utils
 
 ```tsx
-import { useConversionUtils } from 'AccessLayer';
+import { useConversionUtils } from 'wallet-packages';
 
 function MyComponent() {
   const {
@@ -90,6 +92,18 @@ function MyComponent() {
 
   // Use conversion utilities
 }
+```
+
+### Wallet Icons
+
+Wallet icons are included in the package and automatically used by the `ConnectWalletHandler` component. You can also import them directly:
+
+```tsx
+import { WALLET_ICONS, starkeyIcon, ribbitIcon } from 'wallet-packages';
+
+// Use in your components
+<img src={starkeyIcon} alt="Starkey Wallet" />
+<img src={WALLET_ICONS.ribbit} alt="Ribbit Wallet" />
 ```
 
 ## API Reference
@@ -172,5 +186,5 @@ interface ModuleABI {
 - **Ribbit Wallet** - Mobile and browser wallet
 
 ## License
-
+if i can create a package then user install tthen what they can do direclty install this depandancy ?
 MIT

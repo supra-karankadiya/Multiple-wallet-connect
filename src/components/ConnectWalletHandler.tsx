@@ -16,6 +16,8 @@ import useSupraMultiWallet from '@/hooks/useSupraMultiWallet';
 import { STORAGE_KEYS, CACHE_TTL, TIMEOUTS, WALLET_DOWNLOAD_URLS, CONNECTION_MESSAGES } from '@/lib/constants';
 import { getStorageItem, setStorageItem } from '@/lib/storage';
 import { logger } from '@/lib/logger';
+import starkeyIcon from '../assets/walletIcons/Starkey.png';
+import ribbitIcon from '../assets/walletIcons/Ribbit.jpg';
 
 // Re-export for backward compatibility
 export const PROFILE_CACHE_KEY = STORAGE_KEYS.USER_PROFILE_CACHE;
@@ -34,9 +36,27 @@ interface ProfileCache {
     profileImage: string | null;
 }
 
+/**
+ * Optional wallet icon URLs.
+ * If provided, these will be used instead of the default bundled static images.
+ * If not provided, the component will automatically use bundled PNG images.
+ */
+export interface WalletIcons {
+    /** Custom URL for Starkey wallet icon (PNG recommended) */
+    starkey?: string;
+    /** Custom URL for Ribbit wallet icon (PNG recommended) */
+    ribbit?: string;
+}
+
 export interface ConnectWalletHandlerProps {
     onConnect?: (account: string) => void;
     onDisconnect?: () => void;
+    /**
+     * Optional custom wallet icon URLs.
+     * If not provided, bundled static images (Starkey.png, Ribbit.jpg) will be used automatically.
+     * Images are automatically included in the package - no extra configuration needed.
+     */
+    walletIcons?: WalletIcons;
     children: (props: {
         isConnected: boolean;
         accounts: string[];
@@ -48,37 +68,49 @@ export interface ConnectWalletHandlerProps {
     }) => React.ReactNode;
 }
 
-// Wallet configuration
-const WALLET_INFO = {
+// Helper function to get wallet icon URL (provided or static fallback)
+const getWalletIconUrl = (walletType: WalletType, providedUrl?: string): string => {
+    if (providedUrl) {
+        return providedUrl;
+    }
+    // Images are bundled as data URLs (strings) by tsup
+    const staticIcon = walletType === 'starkey' ? starkeyIcon : ribbitIcon;
+    return typeof staticIcon === 'string' ? staticIcon : String(staticIcon);
+};
+
+// Wallet configuration factory
+const createWalletInfo = (walletIcons?: WalletIcons) => ({
     starkey: {
         name: 'Starkey Wallet',
-        icon: (
+        icon: (className?: string) => (
             <img
-                src="/walletIcons/Starkey.png"
+                src={getWalletIconUrl('starkey', walletIcons?.starkey)}
                 alt="Starkey Wallet"
-                className="w-10 h-10 rounded-full"
+                className={className || "w-10 h-10 rounded-full"}
             />
         ),
         downloadUrl: WALLET_DOWNLOAD_URLS.starkey,
     },
     ribbit: {
         name: 'Ribbit Wallet',
-        icon: (
+        icon: (className?: string) => (
             <img
-                src="/walletIcons/Ribbit.jpg"
+                src={getWalletIconUrl('ribbit', walletIcons?.ribbit)}
                 alt="Ribbit Wallet"
-                className="w-10 h-10 rounded-full"
+                className={className || "w-10 h-10 rounded-full"}
             />
         ),
         downloadUrl: WALLET_DOWNLOAD_URLS.ribbit,
     },
-} as const;
+} as const);
 
 export const ConnectWalletHandler: React.FC<ConnectWalletHandlerProps> = ({
     onConnect,
     onDisconnect,
+    walletIcons,
     children,
 }) => {
+    const WALLET_INFO = useMemo(() => createWalletInfo(walletIcons), [walletIcons]);
     // Core wallet hook
     const starKeyWalletHook = useSupraMultiWallet();
     const getAvailableWallets = starKeyWalletHook.getAvailableWallets;
@@ -265,7 +297,7 @@ export const ConnectWalletHandler: React.FC<ConnectWalletHandlerProps> = ({
             default:
                 return null;
         }
-    }, [connectionStage, selectedWallet]);
+    }, [connectionStage, selectedWallet, WALLET_INFO]);
 
     // Load recent wallet on mount
     useEffect(() => {
@@ -491,7 +523,7 @@ export const ConnectWalletHandler: React.FC<ConnectWalletHandlerProps> = ({
                                                     className="w-full px-4 py-2 rounded-2xl border border-gray-950/60 hover:border-gray-800/80 bg-gray-950/20 hover:bg-gray-900/40 transition-all duration-300 flex items-center gap-4 group"
                                                 >
                                                     <div className="flex-shrink-0">
-                                                        {WALLET_INFO[wallet.type].icon}
+                                                        {WALLET_INFO[wallet.type].icon()}
                                                     </div>
 
                                                     <div className="flex-1 text-left">
@@ -545,7 +577,7 @@ export const ConnectWalletHandler: React.FC<ConnectWalletHandlerProps> = ({
                                                     <div className="w-20 h-20 rounded-full border-4 border-green-500 flex items-center justify-center">
                                                         {wallet && (
                                                             <div className="w-12 h-12 flex items-center justify-center">
-                                                                {wallet.icon}
+                                                                {wallet.icon('w-12 h-12 rounded-full')}
                                                             </div>
                                                         )}
                                                     </div>
@@ -553,7 +585,7 @@ export const ConnectWalletHandler: React.FC<ConnectWalletHandlerProps> = ({
                                                     <div className="w-20 h-20 rounded-full border-4 border-red-500 flex items-center justify-center">
                                                         {wallet && (
                                                             <div className="w-12 h-12 flex items-center justify-center">
-                                                                {wallet.icon}
+                                                                {wallet.icon('w-12 h-12 rounded-full')}
                                                             </div>
                                                         )}
                                                     </div>
@@ -563,7 +595,7 @@ export const ConnectWalletHandler: React.FC<ConnectWalletHandlerProps> = ({
                                                         <div className="absolute inset-0 flex items-center justify-center">
                                                             {wallet && (
                                                                 <div className="w-12 h-12 flex items-center justify-center">
-                                                                    {wallet.icon}
+                                                                    {wallet.icon('w-12 h-12 rounded-full')}
                                                                 </div>
                                                             )}
                                                         </div>

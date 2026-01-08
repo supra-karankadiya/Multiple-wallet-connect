@@ -1,9 +1,8 @@
-# Source files (keep src for TypeScript users)
-# src/
+# Source files (only dist is published)
+src/
 
 # Build outputs
 .next/
-dist/
 
 # Dependencies
 node_modules/
